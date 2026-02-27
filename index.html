@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Osaid Yacoub — Computer Engineer</title>
+  <meta name="description" content="Osaid Yacoub — Computer Engineer portfolio." />
+
+  <style>
+    :root{
+      --bg:#070a12;
+      --card:#0f172a;
+      --text:#e5e7eb;
+      --muted:#a1a1aa;
+      --line:rgba(255,255,255,.10);
+      --accent:#60a5fa;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(96,165,250,.18), transparent 60%),
+        radial-gradient(700px 400px at 85% 20%, rgba(244,63,94,.10), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit}
+    .wrap{max-width:1050px;margin:0 auto;padding:22px 18px 60px}
+
+    /* Top nav */
+    .top{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      position:sticky;top:0;padding:12px 0;backdrop-filter: blur(10px);
+      z-index:5;
+    }
+    .brand{font-weight:800;letter-spacing:.3px}
+    .nav a{opacity:.85;text-decoration:none;margin-left:14px}
+    .nav a:hover{opacity:1}
+
+    /* Hero with photo */
+    .hero{
+      margin-top:16px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,23,42,.78), rgba(15,23,42,.50));
+      border-radius:22px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1fr;
+    }
+    @media(min-width:900px){ .hero{grid-template-columns: 1.2fr .8fr;} }
+
+    .hero-left{padding:26px}
+    .hero h1{margin:0 0 8px;font-size:40px;line-height:1.05}
+    .hero .title{color:var(--muted);margin:0 0 14px}
+    .hero .desc{color:var(--muted);margin:0 0 18px;max-width:56ch}
+
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:12px;text-decoration:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      cursor:pointer;
+    }
+    .btn:hover{border-color:rgba(96,165,250,.55)}
+    .btn.primary{
+      background:rgba(96,165,250,.18);
+      border-color:rgba(96,165,250,.40);
+    }
+
+    .hero-right{
+      position:relative;
+      min-height:280px;
+    }
+    .hero-right::before{
+      content:"";
+      position:absolute;inset:0;
+      background:radial-gradient(400px 300px at 30% 30%, rgba(96,165,250,.18), transparent 60%);
+      pointer-events:none;
+    }
+    .photo{
+      height:100%;
+      width:100%;
+      object-fit:cover;
+      object-position:center;
+      filter:saturate(1.05) contrast(1.03);
+      display:block;
+    }
+    .photo-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(90deg, rgba(7,10,18,.92) 0%, rgba(7,10,18,.25) 55%, rgba(7,10,18,.65) 100%);
+      pointer-events:none;
+    }
+
+    /* Quick action cards (clean) */
+    .quick{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+    @media(min-width:900px){ .quick{grid-template-columns:repeat(4,1fr);} }
+    .qcard{
+      border:1px solid var(--line);
+      background:rgba(15,23,42,.55);
+      border-radius:16px;
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .qcard h3{margin:0;font-size:14px;letter-spacing:.2px}
+    .qcard p{margin:0;color:var(--muted);font-size:13px}
+    .qcard button{width:fit-content}
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;inset:0;
+      background:rgba(0,0,0,.65);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .modal{
+      width:min(820px, 100%);
+      border:1px solid var(--line);
+      background:rgba(15,23,42,.92);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,.45);
+      transform:translateY(10px);
+      opacity:0;
+      transition:.18s ease;
+    }
+    .modal-head{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+    }
+    .modal-title{font-weight:800}
+    .close{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      border-radius:12px;
+      padding:8px 10px;
+      cursor:pointer;
+    }
+    .close:hover{border-color:rgba(96,165,250,.55)}
+    .modal-body{
+      padding:16px;
+      color:var(--text);
+    }
+    .modal-body p, .modal-body li{color:var(--text)}
+    .modal-body .muted{color:var(--muted)}
+    ul{margin:10px 0 0;padding-left:18px}
+    li{margin:6px 0}
+    .footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* show modal */
+    .show{display:flex}
+    .show .modal{transform:translateY(0);opacity:1}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">Osaidce</div>
+      <div class="nav">
+        <a href="https://www.linkedin.com/in/osaidyacoub" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Osaid Yacoub</h1>
+        <p class="title">Computer Engineer • IT Support • Networking</p>
+        <p class="desc">
+          Clean, modern portfolio with “click to read more” sections — so the site stays simple for everyone.
+        </p>
+
+        <div class="btns">
+          <a class="btn primary" href="#contact">Contact</a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a class="btn" href="https://github.com/Osaidce" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- ضع صورتك هنا: احفظها داخل الريبو باسم photo.jpg -->
+        <img class="photo" src="photo.jpg" alt="Osaid Yacoub" />
+        <div class="photo-overlay"></div>
+      </div>
+    </section>
+
+    <!-- Quick minimal cards -->
+    <section class="quick">
+      <div class="qcard">
+        <h3>About</h3>
+        <p>Short intro… click for details.</p>
+        <button class="btn" data-modal="about">Read more</button>
+      </div>
+      <div class="qcard">
+        <h3>Skills</h3>
+        <p>Top skills… click for full list.</p>
+        <button class="btn" data-modal="skills">Read more</button>
+      </div>
+      <div class="qcard">
+        <h3>Experience</h3>
+        <p>Roles summary… click for bullets.</p>
+        <button class="btn" data-modal="experience">Read more</button>
+      </div>
+      <div class="qcard">
+        <h3>Projects</h3>
+        <p>Few projects… click for details.</p>
+        <button class="btn" data-modal="projects">Read more</button>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:14px;border:1px solid var(--line);background:rgba(15,23,42,.55);border-radius:16px;padding:16px;">
+      <h3 style="margin:0 0 10px;">Contact</h3>
+      <div style="color:var(--muted);">
+        Email: <a href="mailto:youremail@example.com">youremail@example.com</a><br/>
+        LinkedIn: <a href="https://www.linkedin.com/in/osaidyacoub" target="_blank" rel="noopener">linkedin.com/in/osaidyacoub</a>
+      </div>
+    </section>
+
+    <div class="footer">© <span id="y"></span> Osaid Yacoub</div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Title</div>
+        <button class="close" id="closeBtn">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    const content = {
+      about: {
+        title: "About",
+        html: `
+          <p class="muted">
+            Computer Engineer with experience supporting end users, configuring systems,
+            and troubleshooting LAN/TCP-IP issues. I focus on clear communication and minimizing downtime.
+          </p>
+        `
+      },
+      skills: {
+        title: "Skills",
+        html: `
+          <p class="muted">Core skills:</p>
+          <ul>
+            <li>Windows • Troubleshooting • Documentation</li>
+            <li>TCP/IP • LAN • IP addressing • Connectivity fixes</li>
+            <li>Hardware Support • Drivers/Firmware • User Support</li>
+          </ul>
+        `
+      },
+      experience: {
+        title: "Experience",
+        html: `
+          <p><strong>Technical Support Engineer — Trusty Group</strong> <span class="muted">(Nov 2025 – Jan 2026)</span></p>
+          <ul>
+            <li>Diagnosed and repaired printers/MFDs (mechanical, electrical, firmware) to reduce downtime.</li>
+            <li>Installed/configured drivers & firmware; supported end users and workstation integration.</li>
+            <li>Resolved TCP/IP and LAN issues; assigned IPs and fixed network configurations.</li>
+          </ul>
+          <p style="margin-top:14px;"><strong>IT Support Engineer (Intern) — Research Foundation of CUNY</strong> <span class="muted">(Aug 2022 – May 2023)</span></p>
+          <ul>
+            <li>Provided support for hardware/software/network issues and user requests.</li>
+            <li>Installed and maintained OS, software, and peripherals.</li>
+            <li>Documented troubleshooting steps for knowledge sharing.</li>
+          </ul>
+        `
+      },
+      projects: {
+        title: "Projects",
+        html: `
+          <p class="muted">Add 2–4 projects or support “case studies” (no confidential info):</p>
+          <ul>
+            <li><strong>LAN Setup & IP Planning:</strong> Designed small LAN, IP assignment, connectivity testing.</li>
+            <li><strong>Troubleshooting Playbook:</strong> Common fixes for login, driver, and network issues.</li>
+          </ul>
+        `
+      }
+    };
+
+    const backdrop = document.getElementById("backdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody  = document.getElementById("modalBody");
+    const closeBtn   = document.getElementById("closeBtn");
+
+    function openModal(key){
+      const item = content[key];
+      if(!item) return;
+      modalTitle.textContent = item.title;
+      modalBody.innerHTML = item.html;
+      backdrop.classList.add("show");
+      backdrop.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(){
+      backdrop.classList.remove("show");
+      backdrop.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-modal]").forEach(btn=>{
+      btn.addEventListener("click", ()=> openModal(btn.dataset.modal));
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e)=> { if(e.target === backdrop) closeModal(); });
+    window.addEventListener("keydown", (e)=> { if(e.key === "Escape") closeModal(); });
+  </script>
+</body>
+</html>
