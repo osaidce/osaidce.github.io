@@ -164,13 +164,71 @@
     /* show modal */
     .show{display:flex}
     .show .modal{transform:translateY(0);opacity:1}
+    .hero-new{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:90vh;
+  padding:60px 50px;
+  background:linear-gradient(135deg,#0b0f19,#111827);
+  overflow:hidden;
+}
+
+.hero-text{
+  flex:1;
+  z-index:2;
+}
+
+.main-name{
+  font-size:60px;
+  font-weight:900;
+  margin:0;
+}
+
+.role{
+  font-size:20px;
+  color:#a1a1aa;
+  margin-top:10px;
+}
+
+.hero-buttons{
+  margin-top:30px;
+  display:flex;
+  gap:15px;
+}
+
+.hero-image-wrapper{
+  position:relative;
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.hero-image{
+  width:450px;
+  border-radius:20px;
+  position:relative;
+  z-index:2;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+
+.background-word{
+  position:absolute;
+  font-size:140px;
+  font-weight:900;
+  color:rgba(255,255,255,0.06);
+  letter-spacing:10px;
+  z-index:1;
+}
   </style>
 </head>
 
 <body>
   <div class="wrap">
     <div class="top">
-      <div class="brand">Osaidce</div>
+      <div class="brand">Osaid Yacoub</div>
       <div class="nav">
         <a href="https://www.linkedin.com/in/osaidyacoub" target="_blank" rel="noopener">LinkedIn</a>
         <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -178,27 +236,23 @@
       </div>
     </div>
 
-    <section class="hero">
-      <div class="hero-left">
-        <h1>Osaid Yacoub</h1>
-        <p class="title">Computer Engineer • IT Support • Networking</p>
-        <p class="desc">
-          Clean, modern portfolio with “click to read more” sections — so the site stays simple for everyone.
-        </p>
+   <section class="hero-new">
+  <div class="hero-text">
+    <h1 class="main-name">Osaid Yacoub</h1>
+    <p class="role">Computer Engineer • IT Support • Networking</p>
 
-        <div class="btns">
-          <a class="btn primary" href="#contact">Contact</a>
-          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-          <a class="btn" href="https://github.com/Osaidce" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
+    <div class="hero-buttons">
+      <a href="resume.pdf" target="_blank" class="btn primary">Download CV</a>
+      <a href="https://github.com/Osaidce" target="_blank" class="btn">GitHub</a>
+      <a href="https://www.linkedin.com/in/osaidyacoub" target="_blank" class="btn">LinkedIn</a>
+    </div>
+  </div>
 
-      <div class="hero-right">
-        <!-- ضع صورتك هنا: احفظها داخل الريبو باسم photo.jpg -->
-        <img class="photo" src="photo.jpg" alt="Osaid Yacoub" />
-        <div class="photo-overlay"></div>
-      </div>
-    </section>
+  <div class="hero-image-wrapper">
+    <span class="background-word">ENGINEER</span>
+    <img src="photo.jpg" alt="Osaid Yacoub" class="hero-image">
+  </div>
+</section>
 
     <!-- Quick minimal cards -->
     <section class="quick">
